@@ -3,20 +3,10 @@ const device = document.querySelector("#visionDevice");
 const scene = document.querySelector("#deviceScene");
 const calmButton = document.querySelector("#calmMode");
 const revealNodes = document.querySelectorAll(".reveal");
-const enterSpaceButton = document.querySelector("#enterSpace");
-const portalField = document.querySelector("#portalField");
 
 let pointerX = 0;
 let pointerY = 0;
 let scrollRatio = 0;
-
-const colorMap = {
-  silver: ["#f8fbff", "#c5ceda", "#ffffff"],
-  black: ["#505662", "#11141a", "#8e98aa"],
-  blue: ["#dcefff", "#6fa5ff", "#ffffff"],
-  pink: ["#ffe6ef", "#ff91b5", "#ffffff"],
-  green: ["#e5fff2", "#62d196", "#ffffff"],
-};
 
 const observer = new IntersectionObserver(
   (entries) => {
@@ -56,25 +46,15 @@ calmButton?.addEventListener("click", () => {
   document.body.classList.toggle("calm");
 });
 
-enterSpaceButton?.addEventListener("click", () => {
-  portalField?.classList.add("is-open");
-  setTimeout(() => {
-    document.querySelector("#space")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, 260);
-});
-
 const video = document.querySelector("#camera");
 const tryonCanvas = document.querySelector("#tryonCanvas");
 const cameraPanel = document.querySelector(".camera-panel");
 const cameraButton = document.querySelector("#cameraButton");
 const trackingState = document.querySelector("#trackingState");
-const reflectionRange = document.querySelector("#reflectionRange");
 const depthRange = document.querySelector("#depthRange");
 const tryonCtx = tryonCanvas?.getContext("2d");
 const drawerTab = document.querySelector("#drawerTab");
 const tryonDrawer = document.querySelector("#tryonDrawer");
-const gestureMessage = document.querySelector("#gestureMessage");
-const featurePicker = document.querySelector("#featurePicker");
 let cameraLive = false;
 let selectedColor = "silver";
 const productImage = new Image();
@@ -82,10 +62,6 @@ productImage.src = document.body.classList.contains("tryon-page")
   ? "assets/front-product-source.png"
   : "assets/re-cutout.png";
 let processedProduct = null;
-let previousGestureFrame = null;
-let lastGestureCheck = 0;
-let lastGreetingAt = 0;
-
 productImage.addEventListener("load", () => {
   processedProduct = createProductCutout(productImage);
 });
@@ -101,7 +77,7 @@ function drawTryonFallback(time = 0) {
   tryonCtx.fillRect(0, 0, width, height);
   tryonCtx.save();
   tryonCtx.translate(width / 2, height / 2 + Math.sin(time / 900) * 8);
-  drawHeadset(tryonCtx, 0, -20, Math.min(width * 0.72, height * 0.92), selectedColor, Number(reflectionRange?.value || 62));
+  drawHeadset(tryonCtx, 0, -20, Math.min(width * 0.72, height * 0.92), selectedColor, 0);
   tryonCtx.restore();
 }
 
@@ -239,84 +215,6 @@ function drawVideoCover(ctx, source, width, height) {
   ctx.restore();
 }
 
-function checkPalmGesture(now) {
-  if (!cameraLive || !video || video.readyState < 2 || now - lastGestureCheck < 180) return;
-  lastGestureCheck = now;
-
-  const width = 96;
-  const height = 72;
-  if (!checkPalmGesture.canvas) {
-    checkPalmGesture.canvas = document.createElement("canvas");
-    checkPalmGesture.canvas.width = width;
-    checkPalmGesture.canvas.height = height;
-    checkPalmGesture.ctx = checkPalmGesture.canvas.getContext("2d", { willReadFrequently: true });
-  }
-
-  const ctx = checkPalmGesture.ctx;
-  ctx.save();
-  ctx.scale(-1, 1);
-  ctx.drawImage(video, -width, 0, width, height);
-  ctx.restore();
-
-  const frame = ctx.getImageData(0, 0, width, height).data;
-  let skinPixels = 0;
-  let movingSkinPixels = 0;
-  const minY = Math.floor(height * 0.2);
-
-  for (let y = minY; y < height; y += 1) {
-    for (let x = 0; x < width; x += 1) {
-      const offset = (y * width + x) * 4;
-      const r = frame[offset];
-      const g = frame[offset + 1];
-      const b = frame[offset + 2];
-      const max = Math.max(r, g, b);
-      const min = Math.min(r, g, b);
-      const isSkin =
-        r > 86 &&
-        g > 42 &&
-        b > 24 &&
-        r > g * 1.05 &&
-        r > b * 1.18 &&
-        max - min > 18;
-
-      if (!isSkin) continue;
-      skinPixels += 1;
-
-      if (previousGestureFrame) {
-        const diff =
-          Math.abs(r - previousGestureFrame[offset]) +
-          Math.abs(g - previousGestureFrame[offset + 1]) +
-          Math.abs(b - previousGestureFrame[offset + 2]);
-        if (diff > 46) movingSkinPixels += 1;
-      }
-    }
-  }
-
-  previousGestureFrame = new Uint8ClampedArray(frame);
-  const area = width * (height - minY);
-  const skinRatio = skinPixels / area;
-  const movingSkinRatio = movingSkinPixels / area;
-
-  if (skinRatio > 0.055 && movingSkinRatio > 0.014 && now - lastGreetingAt > 6500) {
-    showGreeting();
-    lastGreetingAt = now;
-  }
-}
-
-function showGreeting() {
-  if (!gestureMessage) return;
-  featurePicker?.classList.remove("is-visible");
-  gestureMessage.classList.remove("is-visible");
-  void gestureMessage.offsetWidth;
-  gestureMessage.classList.add("is-visible");
-  window.setTimeout(() => {
-    gestureMessage.classList.remove("is-visible");
-    window.setTimeout(() => {
-      featurePicker?.classList.add("is-visible");
-    }, 520);
-  }, 4300);
-}
-
 function roundRect(ctx, x, y, width, height, radius) {
   const r = Math.min(radius, width / 2, height / 2);
   ctx.beginPath();
@@ -349,14 +247,6 @@ async function enableCamera() {
 
 cameraButton?.addEventListener("click", enableCamera);
 
-document.querySelectorAll(".swatch").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelectorAll(".swatch").forEach((node) => node.classList.remove("active"));
-    button.classList.add("active");
-    selectedColor = button.dataset.color || "silver";
-  });
-});
-
 drawerTab?.addEventListener("click", () => {
   tryonDrawer?.classList.add("is-open");
   document.body.classList.add("drawer-open");
@@ -374,12 +264,11 @@ function renderTryon(time) {
   resizeTryonCanvas();
   if (cameraLive && video?.readyState >= 2) {
     drawVideoCover(tryonCtx, video, tryonCanvas.width, tryonCanvas.height);
-    checkPalmGesture(time);
     const faceX = tryonCanvas.width / 2 + pointerX * 80;
     const faceY = tryonCanvas.height * 0.41 + pointerY * 34;
     const sizeControl = Number(depthRange?.value || 58) / 100;
     const size = Math.min(tryonCanvas.width * 0.78, tryonCanvas.height * 1.0) * (0.72 + sizeControl * 0.46);
-    drawHeadset(tryonCtx, faceX, faceY, size, selectedColor, Number(reflectionRange?.value || 62));
+    drawHeadset(tryonCtx, faceX, faceY, size, selectedColor, 0);
   } else {
     drawTryonFallback(time);
   }

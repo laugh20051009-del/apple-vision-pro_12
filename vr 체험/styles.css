@@ -25,13 +25,33 @@ body {
   letter-spacing: 0;
 }
 
+.panorama-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #050608 url("assets/panorama.png") center / cover no-repeat;
+}
+
+body[data-space="room1"] .panorama-fallback {
+  background-image: url("assets/room1.png");
+}
+
 a-scene {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  background: transparent url("assets/panorama.png") center / cover no-repeat;
   transition:
     width 340ms ease,
     height 340ms ease,
     inset 340ms ease,
     transform 340ms ease,
     box-shadow 340ms ease;
+}
+
+body[data-space="room1"] a-scene {
+  background-image: url("assets/room1.png");
 }
 
 button {

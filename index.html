@@ -3,20 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Spatial Experience Prototype</title>
+    <title>Apple Vision Pro Preview</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body class="experience-home">
     <div class="ambient" aria-hidden="true"></div>
 
     <header class="topbar">
-      <a class="brand" href="index.html" aria-label="Spatial Experience Prototype home">
-        <span class="brand-mark"></span>
-        Spatial Prototype
+      <a class="brand" href="index.html" aria-label="Apple Vision Pro Preview home">
+        <svg class="brand-apple" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17.05 12.43c-.03-3.05 2.49-4.52 2.6-4.58-1.42-2.07-3.62-2.35-4.39-2.38-1.87-.19-3.64 1.1-4.58 1.1-.94 0-2.4-1.07-3.94-1.04-2.03.03-3.9 1.18-4.95 3-2.11 3.66-.54 9.08 1.52 12.04 1 1.45 2.2 3.08 3.78 3.02 1.52-.06 2.09-.98 3.92-.98 1.83 0 2.35.98 3.96.95 1.63-.03 2.66-1.48 3.66-2.94 1.15-1.68 1.62-3.31 1.65-3.39-.04-.02-3.17-1.22-3.23-4.8ZM14.03 3.5c.84-1.02 1.4-2.43 1.25-3.84-1.2.05-2.66.8-3.53 1.81-.77.9-1.45 2.33-1.27 3.7 1.34.1 2.71-.68 3.55-1.67Z" />
+        </svg>
+        Apple Vision Pro
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#lobby">Lobby</a>
-        <a href="#space">Space</a>
+        <a href="#lobby">Overview</a>
         <a href="tryon.html">Try-On</a>
       </nav>
       <button class="icon-button" id="calmMode" type="button" aria-label="Toggle calm mode" title="Calm mode">
@@ -27,72 +28,26 @@
     <main>
       <section class="entry section" id="lobby">
         <div class="entry-copy reveal">
-          <p class="eyebrow">Spatial Entry</p>
-          <h1>공간이 켜지는 순간.</h1>
+          <p class="eyebrow">Apple Vision Pro</p>
+          <h1>공간 컴퓨팅의 시대, 이제 여기에.</h1>
           <p>
-            제품을 설명하는 페이지가 아니라, 현실 위에 인터페이스가 천천히 나타나는 짧은 체험입니다.
+            디지털 콘텐츠와 당신을 둘러싼 실제 공간을 매끄럽게 한데 엮어주는 새로운 방식의 미리보기 경험.
           </p>
           <div class="hero-actions">
-            <a class="primary-action portal-link" href="tryon.html">Wear in Camera</a>
-            <button class="secondary-action" id="enterSpace" type="button">Open Spatial Room</button>
+            <a class="primary-action portal-link" href="tryon.html">Camera Try-On</a>
           </div>
         </div>
 
-        <div class="entry-stage" aria-label="Spatial entry portal">
+        <div class="entry-stage" aria-label="Apple Vision Pro preview">
           <div class="portal-field" id="portalField">
             <div class="device-scene" id="deviceScene">
-              <div class="device-orbit orbit-one"></div>
-              <div class="device-orbit orbit-two"></div>
               <img class="product-photo" id="visionDevice" src="assets/re-cutout.png" alt="Apple Vision Pro style headset" />
             </div>
-            <div class="entry-reticle" aria-hidden="true"></div>
-            <div class="floating-command command-one">ALIGN FACE</div>
-            <div class="floating-command command-two">DEPTH READY</div>
-            <div class="floating-command command-three">ROOM MAPPED</div>
           </div>
         </div>
 
         <div class="scroll-hint" aria-hidden="true">
           <span></span>
-        </div>
-      </section>
-
-      <section class="section live-space" id="space">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Spatial Room</p>
-          <h2>읽는 대신, 만지고 움직이는 공간.</h2>
-        </div>
-        <div class="spatial-room reveal" id="spatialRoom">
-          <button class="app-tile music" type="button" data-mood="music">
-            <span>Music</span>
-          </button>
-          <button class="app-tile photos" type="button" data-mood="photos">
-            <span>Photos</span>
-          </button>
-          <button class="app-tile safari" type="button" data-mood="safari">
-            <span>Safari</span>
-          </button>
-          <button class="app-tile notes" type="button" data-mood="notes">
-            <span>Notes</span>
-          </button>
-          <button class="app-tile facetime" type="button" data-mood="facetime">
-            <span>FaceTime</span>
-          </button>
-          <button class="app-tile calendar" type="button" data-mood="calendar">
-            <span>Calendar</span>
-          </button>
-        </div>
-      </section>
-
-      <section class="section immersion-gate">
-        <div class="immersive-shell reveal">
-          <canvas id="immersiveCanvas" width="1200" height="680" aria-label="Immersive spatial environment"></canvas>
-          <div class="mode-strip">
-            <button class="mode active" type="button" data-env="living">Living</button>
-            <button class="mode" type="button" data-env="studio">Studio</button>
-            <button class="mode" type="button" data-env="space">Space</button>
-            <button class="mode" type="button" data-env="water">Water</button>
-          </div>
         </div>
       </section>
     </main>

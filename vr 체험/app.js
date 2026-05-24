@@ -33,13 +33,13 @@ const HOTSPOTS = {
 const SPACES = {
   living: {
     title: "Living Room",
-    sky: "#panorama",
+    sky: "assets/panorama.png",
     image: "assets/panorama.png",
     rotation: "0 -88 0",
   },
   room1: {
     title: "Room 1",
-    sky: "#room1Panorama",
+    sky: "assets/room1.png",
     image: "assets/room1.png",
     rotation: "0 -88 0",
   },
@@ -489,6 +489,7 @@ function switchSpace(spaceKey) {
     currentSpace = spaceKey;
     roomSky.setAttribute("src", nextSpace.sky);
     roomSky.setAttribute("rotation", nextSpace.rotation);
+    document.body.dataset.space = spaceKey;
     spaceTitle.textContent = nextSpace.title;
     syncDeviceFrame();
     resetRig();
