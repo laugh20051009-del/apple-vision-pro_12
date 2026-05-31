@@ -676,7 +676,7 @@ input[type="range"] {
 .tryon-overlay-copy {
   position: fixed;
   left: max(22px, calc((100vw - 1180px) / 2));
-  top: 118px;
+  top: 92px;
   z-index: 8;
   display: grid;
   gap: 8px;
@@ -1051,8 +1051,14 @@ h2 {
 }
 
 h1 {
-  font-size: clamp(52px, 7.4vw, 96px);
-  line-height: 1.04167;
+  font-size: clamp(42px, 5.6vw, 74px);
+  line-height: 1.08;
+}
+
+.headline-line {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: clamp(38px, 5vw, 68px);
 }
 
 h2 {
@@ -1063,9 +1069,9 @@ h2 {
 .entry-copy p:not(.eyebrow),
 .section-heading p:not(.eyebrow) {
   color: #6e6e73;
-  font-size: clamp(21px, 2.1vw, 28px);
+  font-size: clamp(18px, 1.75vw, 24px);
   font-weight: 600;
-  line-height: 1.14286;
+  line-height: 1.24;
   letter-spacing: 0;
 }
 
@@ -1138,7 +1144,7 @@ h2 {
 }
 
 .tryon-overlay-copy {
-  top: 112px;
+  top: 82px;
   text-shadow: 0 6px 24px rgba(0, 0, 0, 0.32);
 }
 
@@ -1147,8 +1153,8 @@ h2 {
 }
 
 .tryon-overlay-copy h1 {
-  font-size: clamp(42px, 6vw, 80px);
-  line-height: 1.05;
+  font-size: clamp(36px, 5.2vw, 68px);
+  line-height: 1.1;
   color: #ffffff;
 }
 

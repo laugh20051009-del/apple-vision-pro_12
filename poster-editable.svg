@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1054" height="1492" viewBox="0 0 1054 1492">
+  <title>Editable Apple Vision Pro Experience Poster Illustration</title>
+  <desc>Editable SVG recreation of a dark Apple Vision Pro spatial preview poster. Text and shapes remain editable.</desc>
+  <defs>
+    <linearGradient id="bgGlow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="45%" stop-color="#030308"/>
+      <stop offset="74%" stop-color="#19044a"/>
+      <stop offset="100%" stop-color="#145cff"/>
+    </linearGradient>
+    <radialGradient id="purpleBurst" cx="58%" cy="39%" r="46%">
+      <stop offset="0%" stop-color="#9634ff" stop-opacity=".86"/>
+      <stop offset="43%" stop-color="#4620d5" stop-opacity=".46"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blueBurst" cx="85%" cy="27%" r="36%">
+      <stop offset="0%" stop-color="#2f74ff" stop-opacity=".95"/>
+      <stop offset="56%" stop-color="#243cff" stop-opacity=".33"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="headlineGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ba48ff"/>
+      <stop offset="52%" stop-color="#665dff"/>
+      <stop offset="100%" stop-color="#54abff"/>
+    </linearGradient>
+    <linearGradient id="accentGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b64cff"/>
+      <stop offset="100%" stop-color="#50a6ff"/>
+    </linearGradient>
+    <linearGradient id="glassGradient" x1="0" y1="0" x2="1" y2=".75">
+      <stop offset="0%" stop-color="#f8fbff"/>
+      <stop offset="12%" stop-color="#9a98ff"/>
+      <stop offset="34%" stop-color="#111329"/>
+      <stop offset="62%" stop-color="#060713"/>
+      <stop offset="100%" stop-color="#361078"/>
+    </linearGradient>
+    <linearGradient id="strapGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#161524"/>
+      <stop offset="52%" stop-color="#30278a"/>
+      <stop offset="100%" stop-color="#11101e"/>
+    </linearGradient>
+    <linearGradient id="metalGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="34%" stop-color="#bfc2ce"/>
+      <stop offset="70%" stop-color="#565866"/>
+      <stop offset="100%" stop-color="#16171d"/>
+    </linearGradient>
+    <linearGradient id="phoneGlass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2d2f38"/>
+      <stop offset="45%" stop-color="#111218"/>
+      <stop offset="100%" stop-color="#050506"/>
+    </linearGradient>
+    <radialGradient id="orbGradient" cx="65%" cy="25%" r="75%">
+      <stop offset="0%" stop-color="#505dff"/>
+      <stop offset="46%" stop-color="#241d8a"/>
+      <stop offset="100%" stop-color="#051214"/>
+    </radialGradient>
+    <linearGradient id="panelGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#101728" stop-opacity=".96"/>
+      <stop offset="60%" stop-color="#080912" stop-opacity=".94"/>
+      <stop offset="100%" stop-color="#3b0566" stop-opacity=".88"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#000000" flood-opacity=".7"/>
+    </filter>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .font { font-family: "Inter", "Arial", "Noto Sans KR", sans-serif; }
+      .thin { font-weight: 300; }
+      .regular { font-weight: 400; }
+      .bold { font-weight: 800; }
+      .white { fill: #f7f8fb; }
+      .muted { fill: #b9bac6; }
+      .dim { fill: #8b8e9b; }
+      .stroke-soft { stroke: rgba(255,255,255,.28); }
+      .smallcaps { letter-spacing: .6px; }
+    </style>
+  </defs>
+
+  <rect width="1054" height="1492" fill="#000"/>
+  <rect width="1054" height="1492" fill="url(#bgGlow)" opacity=".9"/>
+  <rect width="1054" height="1492" fill="url(#purpleBurst)"/>
+  <rect width="1054" height="1492" fill="url(#blueBurst)"/>
+
+  <g opacity=".72">
+    <circle cx="1015" cy="78" r="9" fill="none" stroke="#d7d8de" stroke-width="1.2"/>
+    <circle cx="1006" cy="78" r="9" fill="none" stroke="#d7d8de" stroke-width="1.2"/>
+    <circle cx="997" cy="78" r="9" fill="none" stroke="#d7d8de" stroke-width="1.2"/>
+    <circle cx="988" cy="78" r="9" fill="none" stroke="#d7d8de" stroke-width="1.2"/>
+    <text class="font regular white smallcaps" x="1007" y="104" font-size="12" writing-mode="tb" glyph-orientation-vertical="0">SPATIAL PREVIEW EXPERIENCE</text>
+  </g>
+
+  <g id="main-headline">
+    <text class="font thin white" x="52" y="113" font-size="60">BEFORE YOU BUY,</text>
+    <text class="font bold" x="52" y="225" font-size="106" fill="url(#headlineGradient)">EXPERIENCE</text>
+    <text class="font thin white" x="52" y="343" font-size="111">IT FIRST.</text>
+  </g>
+
+  <g id="korean-copy">
+    <text class="font bold white" x="54" y="412" font-size="31">사기 전에,</text>
+    <text class="font regular white" x="54" y="461" font-size="31">내 폰으로 먼저 써보는</text>
+    <text class="font bold" x="54" y="516" font-size="31" fill="url(#accentGradient)">Apple Vision Pro</text>
+    <line x1="54" y1="566" x2="92" y2="566" stroke="#f4f4f4" stroke-width="1.5" opacity=".8"/>
+    <text class="font regular muted" x="54" y="612" font-size="20">핸드폰 하나로 시작하는</text>
+    <text class="font regular muted" x="54" y="640" font-size="20">공간형 컴퓨팅 체험</text>
+    <text class="font regular muted" x="54" y="668" font-size="20">Apple Vision Pro</text>
+    <text class="font regular muted" x="54" y="696" font-size="20">사전 체험 웹 프로젝트</text>
+  </g>
+
+  <g id="vision-pro-vector-illustration" filter="url(#softShadow)">
+    <path d="M542 548 C596 488 730 466 881 519 C958 546 986 591 946 635 C903 682 789 681 686 638 C610 606 554 604 515 634 C466 671 416 651 421 600 C423 579 454 575 542 548 Z" fill="url(#strapGradient)" opacity=".95"/>
+    <path d="M540 549 C622 511 735 511 855 549 C907 566 923 592 893 611 C839 646 700 621 592 584 C543 567 499 573 471 604" fill="none" stroke="#6459c8" stroke-width="14" opacity=".38"/>
+    <g opacity=".28">
+      <path d="M602 537 L603 631"/>
+      <path d="M628 530 L629 640"/>
+      <path d="M654 526 L655 648"/>
+      <path d="M680 524 L681 653"/>
+      <path d="M706 525 L707 655"/>
+      <path d="M732 529 L733 654"/>
+      <path d="M758 535 L759 648"/>
+      <path d="M784 542 L785 638"/>
+    </g>
+    <g stroke="#8a82ff" stroke-width="3" opacity=".35">
+      <path d="M602 537 L603 631"/>
+      <path d="M628 530 L629 640"/>
+      <path d="M654 526 L655 648"/>
+      <path d="M680 524 L681 653"/>
+      <path d="M706 525 L707 655"/>
+      <path d="M732 529 L733 654"/>
+      <path d="M758 535 L759 648"/>
+      <path d="M784 542 L785 638"/>
+    </g>
+    <path d="M433 556 C451 485 516 416 613 358 C663 329 704 300 793 275 C909 243 989 282 1010 355 C1031 429 979 505 901 510 C823 515 798 471 741 470 C654 469 596 534 526 605 C475 657 411 642 433 556 Z" fill="url(#metalGradient)"/>
+    <path d="M505 465 C547 397 647 332 758 295 C867 259 963 284 989 351 C1010 405 979 470 918 490 C843 514 808 456 744 454 C667 452 602 502 534 583 C512 610 482 612 466 591 C448 568 464 527 505 465 Z" fill="#dbdde6" opacity=".65"/>
+    <path d="M584 373 C621 305 726 267 849 267 C952 267 1013 305 1015 368 C1017 446 958 496 900 508 C827 522 806 470 746 467 C683 465 641 509 596 525 C559 538 537 518 546 477 C553 442 561 415 584 373 Z" fill="#070913" stroke="#737684" stroke-width="5"/>
+    <path d="M600 369 C647 301 762 277 880 292 C949 301 1000 334 997 385 C994 432 946 474 890 483 C825 494 807 445 746 445 C690 445 647 478 599 501 C572 514 554 499 560 467 C567 431 580 399 600 369 Z" fill="url(#glassGradient)"/>
+    <path d="M607 360 C675 298 802 280 918 305 C966 315 993 335 1000 359 C914 319 723 312 589 405 C593 389 598 374 607 360 Z" fill="#ffffff" opacity=".48"/>
+    <path d="M620 370 C711 315 839 306 955 334 C932 355 872 357 795 349 C711 340 653 353 620 370 Z" fill="#d6d8ff" opacity=".5"/>
+    <path d="M741 454 C779 451 808 478 832 489 C858 501 889 499 923 482" fill="none" stroke="#ffffff" stroke-width="3" opacity=".24"/>
+    <path d="M915 510 C942 499 963 477 979 442 C999 451 1013 468 1019 489 C1000 524 967 537 927 530 Z" fill="#4b4e5c"/>
+    <path d="M443 548 C464 504 498 456 538 423 C559 444 565 500 541 548 C521 589 478 611 451 594 C438 586 435 573 443 548 Z" fill="#d7d9e0"/>
+    <path d="M423 599 C415 574 425 548 450 535 C476 552 484 585 470 619 C448 620 432 613 423 599 Z" fill="#353743"/>
+  </g>
+
+  <g id="phone-try-on" transform="translate(382 522) rotate(9)" filter="url(#softShadow)">
+    <rect x="70" y="10" width="225" height="494" rx="34" fill="#0a0a0d" stroke="#3d3e45" stroke-width="6"/>
+    <rect x="84" y="30" width="197" height="454" rx="26" fill="url(#phoneGlass)"/>
+    <path d="M139 31 H226 C222 48 210 55 192 55 H173 C155 55 143 48 139 31 Z" fill="#050506"/>
+    <text class="font regular white" x="165" y="81" font-size="15" text-anchor="middle" transform="rotate(-9 165 81)">Try On</text>
+    <circle cx="251" cy="72" r="12" fill="#f1f2f5"/>
+    <path d="M246 67 L256 77 M256 67 L246 77" stroke="#111" stroke-width="2"/>
+    <path d="M118 268 C126 205 161 162 202 164 C245 167 269 212 260 280 C248 350 134 343 118 268 Z" fill="#d2c0ab"/>
+    <path d="M130 213 C151 172 219 168 251 211 C237 176 211 156 177 156 C149 156 128 177 130 213 Z" fill="#221a17"/>
+    <path d="M119 239 C143 205 222 205 262 239 C256 274 241 302 203 306 C158 309 131 283 119 239 Z" fill="#0e1224"/>
+    <path d="M126 229 C155 196 227 202 255 231 C215 218 169 217 126 229 Z" fill="#d7d4ff" opacity=".55"/>
+    <ellipse cx="184" cy="279" rx="47" ry="18" fill="#161927" opacity=".7"/>
+    <path d="M157 320 C183 338 220 333 241 315" fill="none" stroke="#7c5751" stroke-width="3" opacity=".55"/>
+    <rect x="116" y="347" width="128" height="96" rx="18" fill="#242126"/>
+    <path d="M98 442 C134 408 239 411 271 446 L271 484 L98 484 Z" fill="#0e0e12"/>
+    <g transform="translate(110 393)">
+      <circle cx="0" cy="0" r="13" fill="none" stroke="#e9e9ea" stroke-width="2"/>
+      <circle cx="34" cy="0" r="13" fill="#332d26" stroke="#d2d2d7" stroke-width="2"/>
+      <circle cx="68" cy="0" r="13" fill="#b89b78" stroke="#d2d2d7" stroke-width="2"/>
+      <circle cx="102" cy="0" r="13" fill="#b8b8c5" stroke="#d2d2d7" stroke-width="2"/>
+      <circle cx="136" cy="0" r="13" fill="#171925" stroke="#d2d2d7" stroke-width="2"/>
+      <circle cx="170" cy="0" r="13" fill="#222739" stroke="#d2d2d7" stroke-width="2"/>
+    </g>
+    <circle cx="187" cy="458" r="19" fill="#fff"/>
+    <circle cx="187" cy="458" r="25" fill="none" stroke="#fff" stroke-width="2"/>
+    <line x1="151" y1="489" x2="225" y2="489" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <g id="feature-list">
+    <g transform="translate(744 676)">
+      <circle cx="35" cy="35" r="30" fill="#180c2b" stroke="#bc56ff" stroke-width="1.5"/>
+      <rect x="21" y="26" width="28" height="22" rx="4" fill="#bc56ff"/>
+      <circle cx="35" cy="37" r="7" fill="#1a0827"/>
+      <path d="M28 26 L32 20 H42 L46 26 Z" fill="#bc56ff"/>
+      <text class="font bold white smallcaps" x="82" y="20" font-size="17">CAMERA TRY-ON</text>
+      <text class="font regular white" x="82" y="45" font-size="16">카메라로 내 얼굴 위에</text>
+      <text class="font regular white" x="82" y="69" font-size="16">Vision Pro를 착용해보세요.</text>
+    </g>
+    <g transform="translate(744 774)">
+      <circle cx="35" cy="35" r="30" fill="#07142b" stroke="#58a7ff" stroke-width="1.5"/>
+      <path d="M35 16 L51 25 L51 44 L35 54 L19 44 L19 25 Z" fill="#58a7ff"/>
+      <path d="M35 16 L35 35 L51 25 M35 35 L19 25 M35 35 L35 54" fill="none" stroke="#0c1830" stroke-width="2"/>
+      <text class="font bold white smallcaps" x="82" y="17" font-size="17">360° SPACE</text>
+      <text class="font bold white smallcaps" x="82" y="39" font-size="17">EXPERIENCE</text>
+      <text class="font regular white" x="82" y="64" font-size="16">핸드폰을 움직여</text>
+      <text class="font regular white" x="82" y="88" font-size="16">360도 공간을 탐색해보세요.</text>
+    </g>
+    <g transform="translate(744 884)">
+      <circle cx="35" cy="35" r="30" fill="#190c2b" stroke="#bc56ff" stroke-width="1.5"/>
+      <rect x="20" y="20" width="13" height="13" rx="2" fill="#c867ff"/>
+      <rect x="38" y="20" width="13" height="13" rx="2" fill="#c867ff"/>
+      <rect x="20" y="38" width="13" height="13" rx="2" fill="#c867ff"/>
+      <rect x="38" y="38" width="13" height="13" rx="2" fill="#c867ff"/>
+      <text class="font bold white smallcaps" x="82" y="20" font-size="17">SPATIAL INTERFACE</text>
+      <text class="font regular white" x="82" y="45" font-size="16">캘린더와 시계 등</text>
+      <text class="font regular white" x="82" y="69" font-size="16">공간형 인터페이스를</text>
+      <text class="font regular white" x="82" y="93" font-size="16">배치하고 사용해보세요.</text>
+    </g>
+  </g>
+
+  <g id="left-orb-message">
+    <circle cx="197" cy="892" r="168" fill="url(#orbGradient)" opacity=".9"/>
+    <path d="M118 782 C157 754 198 767 201 797 C205 830 143 826 130 797 C120 775 154 756 187 771" fill="none" stroke="#d5c8ff" stroke-width="1.2" opacity=".55"/>
+    <path d="M144 993 C112 930 197 890 354 868" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".42"/>
+    <path d="M184 995 C230 1004 319 947 361 878" fill="none" stroke="#8e7cff" stroke-width="1.3" opacity=".5"/>
+    <path d="M192 759 L197 771 L209 776 L197 781 L192 794 L187 781 L175 776 L187 771 Z" fill="#fff"/>
+    <path d="M355 857 L363 877 L383 885 L363 893 L355 913 L347 893 L327 885 L347 877 Z" fill="#fff"/>
+    <path d="M208 989 L213 1001 L225 1006 L213 1011 L208 1023 L203 1011 L191 1006 L203 1001 Z" fill="#fff"/>
+    <text class="font bold" x="110" y="878" font-size="25" fill="#c282ff">구매 전 호기심을</text>
+    <text class="font bold" x="110" y="912" font-size="25" fill="#d0b3ff">직접 체험으로 바꾸는</text>
+    <text class="font bold" x="110" y="946" font-size="25" fill="#d0b3ff">몰입형 웹 경험</text>
+  </g>
+
+  <g id="preview-cards">
+    <g transform="translate(48 1024)">
+      <rect width="310" height="196" rx="13" fill="#0c0d16" stroke="#b45aff" stroke-width="1.3"/>
+      <rect width="310" height="196" rx="13" fill="url(#panelGradient)" opacity=".6"/>
+      <text class="font bold white smallcaps" x="155" y="25" font-size="13" text-anchor="middle">CAMERA TRY-ON</text>
+      <circle cx="154" cy="107" r="51" fill="#bfab96"/>
+      <path d="M99 104 C126 65 190 66 218 104 C211 134 185 150 154 150 C125 150 105 133 99 104 Z" fill="#101323"/>
+      <path d="M112 95 C139 69 182 71 209 95 C174 84 143 84 112 95 Z" fill="#d4d5ff" opacity=".55"/>
+      <rect x="83" y="152" width="145" height="31" rx="8" fill="#14141a" opacity=".85"/>
+      <circle cx="107" cy="168" r="10" fill="#111"/>
+      <circle cx="135" cy="168" r="10" fill="#34312b" stroke="#ddd"/>
+      <circle cx="163" cy="168" r="10" fill="#b1906c" stroke="#ddd"/>
+      <circle cx="191" cy="168" r="10" fill="#ccd0e0" stroke="#ddd"/>
+    </g>
+    <g transform="translate(373 1024)">
+      <rect width="310" height="196" rx="13" fill="#0c0d16" stroke="#6caeff" stroke-width="1.3"/>
+      <rect width="310" height="196" rx="13" fill="#111729"/>
+      <path d="M0 101 C82 67 145 60 310 95 L310 196 L0 196 Z" fill="#19100d"/>
+      <path d="M20 40 L290 40 L290 104 L20 104 Z" fill="#242947"/>
+      <path d="M51 76 L91 76 L91 154 L51 154 Z M220 68 L262 68 L262 156 L220 156 Z" fill="#11131d"/>
+      <text class="font bold white smallcaps" x="155" y="25" font-size="13" text-anchor="middle">360° VR SPACE</text>
+      <circle cx="155" cy="137" r="25" fill="#22232b" stroke="#fff" stroke-width="2"/>
+      <path d="M155 120 L155 154 M138 137 L172 137 M146 128 L138 137 L146 146 M164 128 L172 137 L164 146" stroke="#fff" stroke-width="2" fill="none"/>
+      <path d="M68 139 L52 151 L68 163 M242 139 L258 151 L242 163" fill="none" stroke="#fff" stroke-width="3"/>
+    </g>
+    <g transform="translate(699 1024)">
+      <rect width="310" height="196" rx="13" fill="#0c0d16" stroke="#b45aff" stroke-width="1.3"/>
+      <rect width="310" height="196" rx="13" fill="#101525"/>
+      <path d="M0 0 L310 0 L310 196 L0 196 Z" fill="#111522"/>
+      <path d="M0 0 L98 0 L98 196 L0 196 Z" fill="#293040" opacity=".6"/>
+      <circle cx="76" cy="99" r="39" fill="#141823" stroke="#fff" stroke-width="1.3"/>
+      <line x1="76" y1="99" x2="76" y2="70" stroke="#fff"/>
+      <line x1="76" y1="99" x2="58" y2="114" stroke="#fff"/>
+      <rect x="119" y="54" width="72" height="94" rx="8" fill="#34394a" opacity=".82"/>
+      <rect x="202" y="53" width="84" height="98" rx="10" fill="#1d1f2b" opacity=".9"/>
+      <text class="font regular white" x="155" y="83" font-size="11" text-anchor="middle">English</text>
+      <text class="font bold white" x="155" y="122" font-size="35" text-anchor="middle">11</text>
+      <g fill="#d4d5dc" opacity=".82">
+        <circle cx="219" cy="77" r="3"/><circle cx="240" cy="77" r="3"/><circle cx="261" cy="77" r="3"/>
+        <circle cx="219" cy="96" r="3"/><circle cx="240" cy="96" r="3"/><circle cx="261" cy="96" r="3"/>
+        <circle cx="219" cy="115" r="3"/><circle cx="240" cy="115" r="3"/><circle cx="261" cy="115" r="3"/>
+      </g>
+      <text class="font bold white smallcaps" x="155" y="25" font-size="13" text-anchor="middle">SPATIAL OBJECTS</text>
+    </g>
+  </g>
+
+  <g id="cta-panel">
+    <rect x="48" y="1242" width="961" height="155" rx="20" fill="#060914" stroke="url(#accentGradient)" stroke-width="1.5"/>
+    <rect x="49" y="1243" width="959" height="153" rx="19" fill="url(#panelGradient)" opacity=".75"/>
+    <text class="font bold" x="101" y="1297" font-size="34" fill="url(#accentGradient)">지금 바로 체험해보세요</text>
+    <text class="font regular white" x="101" y="1339" font-size="21">QR을 스캔하고 공간으로 들어가세요.</text>
+    <text class="font regular white" x="101" y="1372" font-size="18">Mobile Web Experience</text>
+    <line x1="304" y1="1362" x2="421" y2="1362" stroke="#fff" stroke-width="1" opacity=".65"/>
+    <path d="M414 1355 L421 1362 L414 1369" fill="none" stroke="#fff" stroke-width="1.4"/>
+    <g id="editable-qr-placeholder" transform="translate(823 1252)">
+      <rect width="137" height="137" rx="5" fill="#fff"/>
+      <g fill="#111">
+        <rect x="10" y="10" width="31" height="31"/><rect x="16" y="16" width="19" height="19" fill="#fff"/><rect x="21" y="21" width="9" height="9"/>
+        <rect x="96" y="10" width="31" height="31"/><rect x="102" y="16" width="19" height="19" fill="#fff"/><rect x="107" y="21" width="9" height="9"/>
+        <rect x="10" y="96" width="31" height="31"/><rect x="16" y="102" width="19" height="19" fill="#fff"/><rect x="21" y="107" width="9" height="9"/>
+        <rect x="54" y="12" width="8" height="8"/><rect x="70" y="12" width="7" height="7"/><rect x="82" y="16" width="6" height="6"/>
+        <rect x="50" y="30" width="7" height="7"/><rect x="63" y="27" width="8" height="8"/><rect x="80" y="33" width="8" height="8"/>
+        <rect x="48" y="51" width="10" height="10"/><rect x="63" y="49" width="7" height="7"/><rect x="76" y="52" width="10" height="10"/><rect x="91" y="55" width="7" height="7"/><rect x="112" y="52" width="11" height="11"/>
+        <rect x="11" y="53" width="8" height="8"/><rect x="27" y="56" width="7" height="7"/><rect x="36" y="66" width="10" height="10"/><rect x="53" y="68" width="8" height="8"/><rect x="70" y="67" width="7" height="7"/><rect x="82" y="70" width="10" height="10"/><rect x="101" y="72" width="8" height="8"/><rect x="119" y="70" width="8" height="8"/>
+        <rect x="50" y="88" width="8" height="8"/><rect x="66" y="88" width="11" height="11"/><rect x="83" y="90" width="7" height="7"/><rect x="98" y="91" width="9" height="9"/><rect x="113" y="88" width="13" height="13"/>
+        <rect x="52" y="108" width="7" height="7"/><rect x="64" y="104" width="8" height="8"/><rect x="80" y="107" width="10" height="10"/><rect x="96" y="111" width="7" height="7"/><rect x="111" y="113" width="9" height="9"/>
+        <rect x="46" y="122" width="8" height="8"/><rect x="60" y="121" width="7" height="7"/><rect x="73" y="124" width="9" height="9"/><rect x="90" y="124" width="8" height="8"/><rect x="124" y="122" width="5" height="5"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="bottom-icons" class="font">
+    <g transform="translate(55 1425)">
+      <circle cx="14" cy="14" r="13" fill="none" stroke="#d5d5dc" stroke-width="2"/>
+      <path d="M1 14 H27 M14 1 C7 8 7 20 14 27 M14 1 C21 8 21 20 14 27" fill="none" stroke="#d5d5dc" stroke-width="1.4"/>
+      <text class="font bold muted smallcaps" x="46" y="10" font-size="14">WEB BASED</text>
+      <text class="font regular muted" x="46" y="31" font-size="14">설치 없이 웹에서 바로</text>
+    </g>
+    <g transform="translate(285 1425)">
+      <rect x="5" y="0" width="20" height="31" rx="4" fill="none" stroke="#d5d5dc" stroke-width="2"/>
+      <circle cx="15" cy="26" r="1.5" fill="#d5d5dc"/>
+      <text class="font bold muted smallcaps" x="42" y="10" font-size="14">MOBILE ONLY</text>
+      <text class="font regular muted" x="42" y="31" font-size="14">핸드폰으로 간편하게</text>
+    </g>
+    <g transform="translate(510 1425)">
+      <path d="M12 31 C2 22 1 14 7 13 C10 13 12 16 14 19 L14 3 C14 0 19 0 19 4 L19 14 L22 14 C25 14 27 16 27 19 L27 31 Z" fill="none" stroke="#d5d5dc" stroke-width="1.8"/>
+      <text class="font bold muted smallcaps" x="42" y="10" font-size="14">EASY TO EXPERIENCE</text>
+      <text class="font regular muted" x="42" y="31" font-size="14">누구나 쉽게 체험 가능</text>
+    </g>
+    <g transform="translate(769 1425)">
+      <path d="M15 0 L29 8 L29 24 L15 32 L1 24 L1 8 Z" fill="none" stroke="#d5d5dc" stroke-width="1.5"/>
+      <path d="M15 0 V16 M1 8 L15 16 L29 8 M15 16 V32" fill="none" stroke="#d5d5dc" stroke-width="1.3"/>
+      <text class="font bold muted smallcaps" x="47" y="10" font-size="14">SPATIAL PREVIEW</text>
+      <text class="font regular muted" x="47" y="31" font-size="14">미래를 미리 경험하다</text>
+    </g>
+  </g>
+</svg>

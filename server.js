@@ -10,6 +10,14 @@ const types = {
   ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
+  ".webp": "image/webp",
+  ".svg": "image/svg+xml",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
+  ".ogg": "video/ogg",
+  ".mov": "video/quicktime",
   ".txt": "text/plain; charset=utf-8",
 };
 
@@ -17,7 +25,8 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const pathname = decodeURIComponent(url.pathname);
   const requestPath = pathname === "/" ? "/index.html" : pathname;
-  const filePath = path.join(root, requestPath);
+  const safePath = path.normalize(requestPath).replace(/^[/\\]+/, "").replace(/^(\.\.[/\\])+/, "");
+  const filePath = path.join(root, safePath);
 
   if (!filePath.startsWith(root)) {
     res.writeHead(403);
@@ -25,14 +34,57 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  fs.readFile(filePath, (error, data) => {
-    if (error) {
+  fs.stat(filePath, (error, stat) => {
+    if (error || !stat.isFile()) {
       res.writeHead(404);
       res.end("Not found");
       return;
     }
-    res.writeHead(200, { "Content-Type": types[path.extname(filePath)] || "application/octet-stream" });
-    res.end(data);
+
+    const contentType = types[path.extname(filePath).toLowerCase()] || "application/octet-stream";
+    const range = req.headers.range;
+
+    if (range) {
+      const [startPart, endPart] = range.replace(/bytes=/, "").split("-");
+      const start = Number.parseInt(startPart, 10);
+      const end = endPart ? Number.parseInt(endPart, 10) : stat.size - 1;
+
+      if (Number.isNaN(start) || Number.isNaN(end) || start >= stat.size || end >= stat.size) {
+        res.writeHead(416, { "Content-Range": `bytes */${stat.size}` });
+        res.end();
+        return;
+      }
+
+      res.writeHead(206, {
+        "Content-Type": contentType,
+        "Content-Length": end - start + 1,
+        "Content-Range": `bytes ${start}-${end}/${stat.size}`,
+        "Accept-Ranges": "bytes",
+        "Cache-Control": "no-cache",
+      });
+
+      if (req.method === "HEAD") {
+        res.end();
+        return;
+      }
+
+      fs.createReadStream(filePath, { start, end }).pipe(res);
+      return;
+    }
+
+    res.writeHead(200, {
+      "Content-Type": contentType,
+      "Content-Length": stat.size,
+      "Accept-Ranges": "bytes",
+      "Cache-Control": "no-cache",
+    });
+
+    if (req.method === "HEAD") {
+      res.end();
+      return;
+    }
+
+    fs.createReadStream(filePath).pipe(res);
   });
 });
 

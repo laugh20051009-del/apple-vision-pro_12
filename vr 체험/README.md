@@ -14,12 +14,6 @@ Then open:
 http://localhost:4173
 ```
 
-Stereo split-screen VR page:
-
-```text
-http://localhost:4173/vr-stereo.html
-```
-
 ## Controls
 
 - Drag with a mouse or swipe on mobile to look around.

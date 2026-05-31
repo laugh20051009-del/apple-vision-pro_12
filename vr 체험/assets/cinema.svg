@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Cinema screen">
+  <rect width="96" height="96" rx="48" fill="#f7f8fb"/>
+  <path d="M17 31c18-8 44-8 62 0v34c-18 8-44 8-62 0V31Z" fill="#171a21"/>
+  <path d="M24 37c14-5 34-5 48 0v22c-14 5-34 5-48 0V37Z" fill="#6ee7f9"/>
+  <path d="M40 42v13l12-6.5L40 42Z" fill="#171a21"/>
+</svg>

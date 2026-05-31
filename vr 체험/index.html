@@ -20,16 +20,6 @@
       <img id="dragGhostImage" src="assets/calendar.png" alt="" draggable="false" />
     </div>
 
-    <section id="deviceMode" class="device-mode" aria-hidden="true">
-      <div class="device-mode__bar">
-        <div>
-          <p class="eyebrow">VR Device View</p>
-          <h2 id="deviceTitle">Living Room</h2>
-        </div>
-        <button id="exitDeviceMode" class="mode-button" type="button">Exit</button>
-      </div>
-    </section>
-
     <main class="experience-shell">
       <section class="topbar" aria-label="Experience controls">
         <div class="topbar__title">
@@ -38,8 +28,6 @@
           <p class="control-hint">Drag to look / WASD to move</p>
         </div>
         <div class="topbar__actions">
-          <a class="mode-button" href="vr-stereo.html">Stereo VR</a>
-          <button id="toggleDeviceMode" class="mode-button" type="button">VR Mode</button>
           <button id="resetView" class="icon-button" type="button" aria-label="Reset view">
             <span aria-hidden="true">R</span>
           </button>
@@ -74,6 +62,21 @@
           <img src="assets/clock.png" alt="" draggable="false" />
           <span>Drag Clock</span>
         </button>
+        <button
+          id="cinemaTool"
+          class="tool-button"
+          type="button"
+          data-tool="cinema"
+          aria-pressed="false"
+        >
+          <img src="assets/cinema.svg" alt="" draggable="false" />
+          <span>Drag Cinema</span>
+        </button>
+        <div class="video-switcher" aria-label="Cinema videos">
+          <button class="video-choice is-active" type="button" data-video-index="0">1</button>
+          <button class="video-choice" type="button" data-video-index="1">2</button>
+          <button class="video-choice" type="button" data-video-index="2">3</button>
+        </div>
         <button id="clearPlaced" class="tool-button tool-button--text" type="button">Clear</button>
       </section>
     </main>
@@ -81,7 +84,7 @@
     <a-scene
       renderer="antialias: true; colorManagement: true; physicallyCorrectLights: true; highRefreshRate: true"
       background="color: #050608"
-      vr-mode-ui="enabled: true"
+      vr-mode-ui="enabled: false"
       webxr="optionalFeatures: local-floor, bounded-floor, hand-tracking"
       device-orientation-permission-ui="enabled: true"
       loading-screen="enabled: false"
@@ -94,6 +97,14 @@
         <img id="room1Panorama" src="assets/room1.png" />
         <img id="calendarImage" src="assets/calendar.png" crossorigin="anonymous" />
         <img id="clockImage" src="assets/clock.png" crossorigin="anonymous" />
+        <video
+          id="cinemaVideo"
+          crossorigin="anonymous"
+          loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
+        ></video>
       </a-assets>
 
       <a-sky id="roomSky" src="assets/panorama.png" radius="30" rotation="0 -88 0"></a-sky>
@@ -129,10 +140,7 @@
         position="-2.75 1.45 -4.2"
         hotspot="key: lounge"
         face-camera
-      >
-        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
-        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
-      </a-entity>
+      ></a-entity>
 
       <a-entity
         class="hotspot clickable"
@@ -140,10 +148,7 @@
         position="3.15 1.75 -3.3"
         hotspot="key: lighting"
         face-camera
-      >
-        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
-        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
-      </a-entity>
+      ></a-entity>
 
       <a-entity
         class="hotspot clickable"
@@ -151,10 +156,7 @@
         position="0.2 1.2 4.5"
         hotspot="key: materials"
         face-camera
-      >
-        <a-circle class="clickable" radius="0.105" material="color: #ffffff; opacity: 0.88; shader: flat"></a-circle>
-        <a-ring class="clickable" radius-inner="0.135" radius-outer="0.148" material="color: #ffffff; opacity: 0.42; shader: flat"></a-ring>
-      </a-entity>
+      ></a-entity>
 
       <a-entity
         class="hotspot clickable"
@@ -162,10 +164,7 @@
         position="4.3 1.35 -2.05"
         hotspot="key: enterRoom1"
         face-camera
-      >
-        <a-circle class="clickable" radius="0.13" material="color: #ffffff; opacity: 0.92; shader: flat"></a-circle>
-        <a-ring class="clickable" radius-inner="0.17" radius-outer="0.185" material="color: #ffffff; opacity: 0.48; shader: flat"></a-ring>
-      </a-entity>
+      ></a-entity>
 
       <a-entity
         class="hotspot clickable"
@@ -174,10 +173,7 @@
         hotspot="key: backLiving"
         face-camera
         visible="false"
-      >
-        <a-circle class="clickable" radius="0.13" material="color: #ffffff; opacity: 0.92; shader: flat"></a-circle>
-        <a-ring class="clickable" radius-inner="0.17" radius-outer="0.185" material="color: #ffffff; opacity: 0.48; shader: flat"></a-ring>
-      </a-entity>
+      ></a-entity>
 
       <a-entity
         laser-controls="hand: right"

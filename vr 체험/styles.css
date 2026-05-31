@@ -120,13 +120,6 @@ h1 {
   line-height: 1.08;
 }
 
-.device-mode h2 {
-  margin: 0;
-  font-size: clamp(18px, 3.5vw, 26px);
-  font-weight: 620;
-  line-height: 1.08;
-}
-
 .control-hint {
   margin: 7px 0 0;
   color: rgba(255, 255, 255, 0.7);
@@ -312,10 +305,42 @@ h1 {
 }
 
 .tool-button span,
-.tool-button--text {
+.tool-button--text,
+.video-choice {
   font-size: 13px;
   font-weight: 650;
   white-space: nowrap;
+}
+
+.video-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.video-choice {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--text);
+  background: transparent;
+  cursor: pointer;
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.video-choice:hover,
+.video-choice.is-active {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .tool-button--text {
@@ -358,101 +383,6 @@ h1 {
   opacity: 1;
 }
 
-.device-mode {
-  position: fixed;
-  inset: 0;
-  z-index: 9;
-  color: var(--text);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 320ms ease;
-  background: #000;
-}
-
-.device-mode.is-open {
-  opacity: 1;
-}
-
-.device-mode::before,
-.device-mode::after {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: clamp(70px, 12vh, 132px);
-  content: "";
-  background: #000;
-  pointer-events: none;
-}
-
-.device-mode::before {
-  top: 0;
-}
-
-.device-mode::after {
-  bottom: 0;
-}
-
-.device-mode__bar {
-  position: absolute;
-  top: max(22px, env(safe-area-inset-top));
-  left: max(18px, env(safe-area-inset-left));
-  right: max(18px, env(safe-area-inset-right));
-  z-index: 16;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  pointer-events: auto;
-}
-
-.device-mode__bar > div {
-  padding: 11px 14px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(12, 12, 14, 0.55);
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-}
-
-body.is-device-mode::before {
-  position: fixed;
-  inset: clamp(70px, 12vh, 132px) 0;
-  z-index: 12;
-  content: "";
-  pointer-events: none;
-  box-shadow:
-    inset 38px 0 68px rgba(0, 0, 0, 0.35),
-    inset -38px 0 68px rgba(0, 0, 0, 0.35);
-}
-
-body.is-device-mode a-scene {
-  position: fixed !important;
-  inset: 50% auto auto 50% !important;
-  z-index: 10;
-  width: min(100vw, calc((100vh - clamp(140px, 24vh, 264px)) * 1.7778)) !important;
-  height: min(calc(100vw * 0.5625), calc(100vh - clamp(140px, 24vh, 264px))) !important;
-  overflow: hidden;
-  background: #000;
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.12),
-    0 28px 100px rgba(0, 0, 0, 0.55);
-  transform: translate(-50%, -50%) !important;
-}
-
-body.is-device-mode a-scene canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-body.is-device-mode .a-enter-vr {
-  z-index: 17;
-}
-
-body.is-device-mode .experience-shell {
-  opacity: 0;
-  pointer-events: none;
-}
-
 .loader__mark {
   width: 46px;
   height: 46px;
@@ -466,19 +396,6 @@ body.is-device-mode .experience-shell {
   color: var(--muted);
   font-size: 13px;
   font-weight: 600;
-}
-
-.a-enter-vr {
-  right: 18px;
-  bottom: 18px;
-}
-
-.a-enter-vr-button {
-  border-radius: 50% !important;
-  background-color: rgba(16, 18, 22, 0.58) !important;
-  -webkit-backdrop-filter: var(--blur);
-  backdrop-filter: var(--blur);
-  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22) !important;
 }
 
 @keyframes spin {
@@ -508,6 +425,7 @@ body.is-device-mode .experience-shell {
     width: calc(100vw - 28px);
     justify-content: center;
     border-radius: 8px;
+    overflow-x: auto;
   }
 }
 

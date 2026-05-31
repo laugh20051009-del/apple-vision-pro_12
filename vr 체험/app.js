@@ -53,15 +53,14 @@ const panelTitle = document.querySelector("#panelTitle");
 const panelBody = document.querySelector("#panelBody");
 const closePanel = document.querySelector("#closePanel");
 const resetView = document.querySelector("#resetView");
-const toggleDeviceMode = document.querySelector("#toggleDeviceMode");
-const exitDeviceMode = document.querySelector("#exitDeviceMode");
 const calendarTool = document.querySelector("#calendarTool");
 const clockTool = document.querySelector("#clockTool");
+const cinemaTool = document.querySelector("#cinemaTool");
 const clearPlaced = document.querySelector("#clearPlaced");
 const dragGhost = document.querySelector("#dragGhost");
 const dragGhostImage = document.querySelector("#dragGhostImage");
-const deviceMode = document.querySelector("#deviceMode");
-const deviceTitle = document.querySelector("#deviceTitle");
+const cinemaVideo = document.querySelector("#cinemaVideo");
+const videoChoices = Array.from(document.querySelectorAll("[data-video-index]"));
 const scene = document.querySelector("a-scene");
 const roomSky = document.querySelector("#roomSky");
 const spaceTitle = document.querySelector("#spaceTitle");
@@ -71,10 +70,10 @@ const placedLayer = document.querySelector("#placedLayer");
 
 let currentSpace = "living";
 let isSwitchingSpace = false;
-let isDeviceMode = false;
 let draggedTool = null;
 let selectedPlaced = null;
 let placedCount = 0;
+let currentVideoIndex = 0;
 const dragPointer = new THREE.Vector2();
 const dragDirection = new THREE.Vector3();
 const dragCameraPosition = new THREE.Vector3();
@@ -94,7 +93,21 @@ const PLACEMENT_TOOLS = {
     height: 0.82,
     button: clockTool,
   },
+  cinema: {
+    ghost: "assets/cinema.svg",
+    width: 9.8,
+    height: 2.4,
+    radius: 3.35,
+    angle: 170,
+    button: cinemaTool,
+  },
 };
+
+const CINEMA_VIDEOS = [
+  { label: "1", src: "/mp4/1.mov" },
+  { label: "2", src: "/mp4/2.mov" },
+  { label: "3", src: "/mp4/3.mp4" },
+];
 
 AFRAME.registerComponent("face-camera", {
   tick() {
@@ -291,6 +304,129 @@ AFRAME.registerComponent("placed-item", {
   },
 });
 
+AFRAME.registerComponent("cinema-screen", {
+  schema: {
+    width: { default: 9.8 },
+    height: { default: 2.4 },
+    radius: { default: 3.35 },
+    angle: { default: 170 },
+  },
+
+  init() {
+    this.video = cinemaVideo;
+    this.onVideoUpdate = this.onVideoUpdate.bind(this);
+    this.onClick = this.onClick.bind(this);
+    this.createMesh();
+    document.addEventListener("cinema-video-updated", this.onVideoUpdate);
+    this.el.addEventListener("click", this.onClick);
+  },
+
+  createMesh() {
+    const segments = 72;
+    const halfAngle = THREE.MathUtils.degToRad(this.data.angle / 2);
+    const geometry = new THREE.BufferGeometry();
+    const positions = [];
+    const uvs = [];
+    const indices = [];
+
+    for (let i = 0; i <= segments; i += 1) {
+      const t = i / segments;
+      const angle = THREE.MathUtils.lerp(-halfAngle, halfAngle, t);
+      const x = Math.sin(angle) * this.data.radius;
+      const z = this.data.radius * (1 - Math.cos(angle));
+
+      positions.push(x, this.data.height / 2, z, x, -this.data.height / 2, z);
+      uvs.push(t, 1, t, 0);
+    }
+
+    for (let i = 0; i < segments; i += 1) {
+      const topLeft = i * 2;
+      const bottomLeft = topLeft + 1;
+      const topRight = topLeft + 2;
+      const bottomRight = topLeft + 3;
+      indices.push(topLeft, bottomLeft, topRight, bottomLeft, bottomRight, topRight);
+    }
+
+    geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+    geometry.setIndex(indices);
+    geometry.computeVertexNormals();
+
+    this.material = new THREE.MeshBasicMaterial({
+      map: this.makePlaceholderTexture(
+        "Cinema Screen",
+        "Choose 1, 2, or 3 below to play a video",
+      ),
+      side: THREE.DoubleSide,
+      toneMapped: false,
+    });
+    this.mesh = new THREE.Mesh(geometry, this.material);
+    this.el.setObject3D("mesh", this.mesh);
+    this.onVideoUpdate();
+  },
+
+  makePlaceholderTexture(title, subtitle) {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1600;
+    canvas.height = 720;
+    const context = canvas.getContext("2d");
+    const gradient = context.createLinearGradient(0, 0, canvas.width, canvas.height);
+    gradient.addColorStop(0, "#10131a");
+    gradient.addColorStop(0.55, "#19212b");
+    gradient.addColorStop(1, "#050608");
+    context.fillStyle = gradient;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.strokeStyle = "rgba(255, 255, 255, 0.34)";
+    context.lineWidth = 10;
+    context.strokeRect(34, 34, canvas.width - 68, canvas.height - 68);
+    context.fillStyle = "rgba(255, 255, 255, 0.88)";
+    context.font = "600 58px Inter, system-ui, sans-serif";
+    context.textAlign = "center";
+    context.fillText(title, canvas.width / 2, canvas.height / 2 - 12);
+    context.font = "500 30px Inter, system-ui, sans-serif";
+    context.fillStyle = "rgba(255, 255, 255, 0.62)";
+    context.fillText(subtitle, canvas.width / 2, canvas.height / 2 + 48);
+    return new THREE.CanvasTexture(canvas);
+  },
+
+  onVideoUpdate() {
+    if (!this.video || (!this.video.currentSrc && !this.video.src)) return;
+
+    if (!this.videoTexture) {
+      this.videoTexture = new THREE.VideoTexture(this.video);
+      this.videoTexture.colorSpace = THREE.SRGBColorSpace;
+      this.videoTexture.minFilter = THREE.LinearFilter;
+      this.videoTexture.magFilter = THREE.LinearFilter;
+    }
+
+    this.material.map = this.videoTexture;
+    this.material.needsUpdate = true;
+  },
+
+  onClick(event) {
+    event.stopPropagation();
+    if (!hasCinemaVideoSource()) {
+      setCinemaVideoSource(currentVideoIndex);
+      return;
+    }
+
+    if (this.video.paused) {
+      this.video.play().catch(() => setCinemaVideoSource(currentVideoIndex));
+    } else {
+      this.video.pause();
+    }
+  },
+
+  remove() {
+    document.removeEventListener("cinema-video-updated", this.onVideoUpdate);
+    this.el.removeEventListener("click", this.onClick);
+    this.el.removeObject3D("mesh");
+    this.mesh?.geometry?.dispose();
+    this.material?.map?.dispose?.();
+    this.material?.dispose?.();
+  },
+});
+
 function activateHotspot(key) {
   const data = HOTSPOTS[key];
   if (!data) return;
@@ -335,28 +471,7 @@ function syncPlacedItems() {
   });
 }
 
-function syncDeviceFrame() {
-  const space = SPACES[currentSpace];
-  deviceTitle.textContent = space.title;
-}
-
-function setDeviceMode(active) {
-  isDeviceMode = active;
-  document.body.classList.toggle("is-device-mode", active);
-  deviceMode.classList.toggle("is-open", active);
-  deviceMode.setAttribute("aria-hidden", String(!active));
-  toggleDeviceMode.textContent = active ? "Normal Mode" : "VR Mode";
-  camera.setAttribute("fov", active ? "112" : "78");
-  if (scene.resize) {
-    window.setTimeout(() => scene.resize(), 60);
-    window.setTimeout(() => scene.resize(), 360);
-  }
-  hidePanel();
-  syncDeviceFrame();
-}
-
 function startToolDrag(tool, event) {
-  if (isDeviceMode) return;
   const toolConfig = PLACEMENT_TOOLS[tool];
   if (!toolConfig) return;
 
@@ -394,7 +509,7 @@ function finishToolDrag(event) {
 }
 
 function getPlacementPosition(clientX, clientY) {
-  if (!scene.canvas || !scene.camera || isDeviceMode) return null;
+  if (!scene.canvas || !scene.camera) return null;
 
   const rect = scene.canvas.getBoundingClientRect();
   const isInsideCanvas =
@@ -428,17 +543,26 @@ function placeObject(tool, position) {
   if (!toolConfig) return;
 
   placedCount += 1;
-  const item = document.createElement("a-image");
-  item.setAttribute("src", toolConfig.asset);
+  const item = document.createElement(tool === "cinema" ? "a-entity" : "a-image");
+  if (toolConfig.asset) item.setAttribute("src", toolConfig.asset);
   item.setAttribute("class", "clickable placed-object");
   item.setAttribute("position", `${position.x.toFixed(3)} ${position.y.toFixed(3)} ${position.z.toFixed(3)}`);
-  item.setAttribute("width", String(toolConfig.width));
-  item.setAttribute("height", String(toolConfig.height));
-  item.setAttribute("transparent", "true");
-  item.setAttribute("material", "shader: flat; alphaTest: 0.05; side: double");
+  if (tool === "cinema") {
+    item.setAttribute(
+      "cinema-screen",
+      `width: ${toolConfig.width}; height: ${toolConfig.height}; radius: ${toolConfig.radius}; angle: ${toolConfig.angle}`,
+    );
+  } else {
+    item.setAttribute("width", String(toolConfig.width));
+    item.setAttribute("height", String(toolConfig.height));
+    item.setAttribute("transparent", "true");
+    item.setAttribute("material", "shader: flat; alphaTest: 0.05; side: double");
+  }
   item.setAttribute("look-at-camera", "");
   item.setAttribute("placed-item", `id: ${tool}-${placedCount}; room: ${currentSpace}`);
   placedLayer.appendChild(item);
+
+  if (tool === "cinema" && !hasCinemaVideoSource()) setCinemaVideoSource(currentVideoIndex);
 }
 
 function clearToolButtonStates() {
@@ -458,12 +582,36 @@ function selectPlacedItem(item) {
   clearPlaced.textContent = selectedPlaced ? "Delete" : "Clear";
 
   if (!selectedPlaced) return;
+  if (selectedPlaced.hasAttribute("cinema-screen")) return;
 
   selectedPlaced.setAttribute("scale", "1.12 1.12 1.12");
   selectedPlaced.setAttribute(
     "animation__selected",
     "property: scale; from: 1.08 1.08 1.08; to: 1.16 1.16 1.16; dir: alternate; loop: true; dur: 850; easing: easeInOutSine",
   );
+}
+
+function hasCinemaVideoSource() {
+  return Boolean(cinemaVideo.currentSrc || cinemaVideo.src);
+}
+
+function setCinemaVideoSource(index) {
+  const video = CINEMA_VIDEOS[index];
+  if (!video) return;
+
+  currentVideoIndex = index;
+  cinemaVideo.src = video.src;
+  cinemaVideo.load();
+  syncVideoChoices();
+  document.dispatchEvent(new CustomEvent("cinema-video-updated"));
+  cinemaVideo.play().catch(() => {});
+}
+
+function syncVideoChoices() {
+  videoChoices.forEach((button, index) => {
+    button.classList.toggle("is-active", index === currentVideoIndex);
+    button.setAttribute("aria-pressed", String(index === currentVideoIndex));
+  });
 }
 
 AFRAME.registerComponent("look-at-camera", {
@@ -491,7 +639,6 @@ function switchSpace(spaceKey) {
     roomSky.setAttribute("rotation", nextSpace.rotation);
     document.body.dataset.space = spaceKey;
     spaceTitle.textContent = nextSpace.title;
-    syncDeviceFrame();
     resetRig();
     syncHotspots();
   }, 260);
@@ -518,8 +665,6 @@ resetView.addEventListener("click", () => {
   hidePanel();
 });
 
-toggleDeviceMode.addEventListener("click", () => setDeviceMode(!isDeviceMode));
-exitDeviceMode.addEventListener("click", () => setDeviceMode(false));
 calendarTool.addEventListener("pointerdown", (event) => {
   event.preventDefault();
   startToolDrag("calendar", event);
@@ -528,9 +673,18 @@ clockTool.addEventListener("pointerdown", (event) => {
   event.preventDefault();
   startToolDrag("clock", event);
 });
+cinemaTool.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  startToolDrag("cinema", event);
+});
 window.addEventListener("pointermove", (event) => moveDragGhost(event.clientX, event.clientY));
 window.addEventListener("pointerup", finishToolDrag);
 window.addEventListener("pointercancel", cancelToolDrag);
+videoChoices.forEach((button) => {
+  button.addEventListener("click", () => {
+    setCinemaVideoSource(Number(button.dataset.videoIndex));
+  });
+});
 clearPlaced.addEventListener("click", () => {
   if (selectedPlaced) {
     selectedPlaced.remove();
@@ -543,10 +697,6 @@ clearPlaced.addEventListener("click", () => {
 
 window.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    if (isDeviceMode) {
-      setDeviceMode(false);
-      return;
-    }
     hidePanel();
   }
 });
@@ -554,4 +704,4 @@ window.addEventListener("keydown", (event) => {
 scene.addEventListener("loaded", hideLoader);
 document.querySelector("#panorama").addEventListener("load", hideLoader, { once: true });
 syncHotspots();
-syncDeviceFrame();
+syncVideoChoices();
